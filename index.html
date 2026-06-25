@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Miguelasgo OS</title>
     <style>
         /* ──────────────── RESET ──────────────── */
@@ -11,11 +11,13 @@
             padding: 0;
             box-sizing: border-box;
         }
+
         body {
             font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
             height: 100vh;
             overflow: hidden;
             user-select: none;
+            background: #0d1117;
         }
 
         /* ──────────────── ESCRITORIO ──────────────── */
@@ -28,7 +30,6 @@
             flex-direction: column;
         }
 
-        /* ──────────────── FONDO DE PANTALLA ──────────────── */
         #wallpaper {
             position: absolute;
             inset: 0;
@@ -46,8 +47,8 @@
             z-index: 1;
             padding: 2rem 1.5rem;
             display: grid;
-            grid-template-columns: repeat(auto-fill, 80px);
-            grid-template-rows: repeat(auto-fill, 100px);
+            grid-template-columns: repeat(auto-fill, 90px);
+            grid-template-rows: repeat(auto-fill, 110px);
             gap: 0.5rem 1rem;
             align-content: start;
             justify-content: start;
@@ -55,43 +56,242 @@
 
         /* ──────────────── ICONO DEL ESCRITORIO ──────────────── */
         .desktop-icon {
-            width: 80px;
-            height: 96px;
+            width: 90px;
+            height: 100px;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            gap: 6px;
-            border-radius: 10px;
+            gap: 8px;
+            border-radius: 12px;
             cursor: pointer;
             transition: background 0.15s ease, transform 0.1s ease;
-            padding: 6px 4px;
+            padding: 8px 4px;
             color: rgba(255, 255, 255, 0.95);
             text-align: center;
             text-decoration: none;
+            border: none;
+            background: transparent;
         }
+
         .desktop-icon:hover {
             background: rgba(255, 255, 255, 0.08);
         }
+
         .desktop-icon:active {
             transform: scale(0.94);
         }
-        .desktop-icon .icon {
-            font-size: 2.8rem;
-            line-height: 1;
-            filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.6));
-        }
+
         .desktop-icon .label {
             font-size: 0.7rem;
             font-weight: 500;
             text-shadow: 0 1px 12px rgba(0, 0, 0, 0.9), 0 0 4px rgba(0, 0, 0, 0.6);
             line-height: 1.2;
-            max-width: 72px;
+            max-width: 80px;
             overflow: hidden;
             text-overflow: ellipsis;
             display: -webkit-box;
             -webkit-line-clamp: 2;
             -webkit-box-orient: vertical;
+        }
+
+        /* ──────────────── LOGOS EN CSS PURO ──────────────── */
+        .icon-logo {
+            width: 60px;
+            height: 60px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0;
+            position: relative;
+            flex-shrink: 0;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .desktop-icon:hover .icon-logo {
+            transform: scale(1.05);
+            box-shadow: 0 6px 24px rgba(0, 0, 0, 0.5);
+        }
+
+        .desktop-icon:active .icon-logo {
+            transform: scale(0.92);
+        }
+
+        /* ── Logo MiguelNav (lupa) ── */
+        .logo-nav {
+            background: linear-gradient(135deg, #4285f4 0%, #34a853 40%, #fbbc04 70%, #ea4335 100%);
+        }
+
+        .logo-nav::before {
+            content: '';
+            position: absolute;
+            width: 22px;
+            height: 22px;
+            border: 4px solid white;
+            border-radius: 50%;
+            top: 12px;
+            left: 14px;
+            box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.2);
+        }
+
+        .logo-nav::after {
+            content: '';
+            position: absolute;
+            width: 14px;
+            height: 4px;
+            background: white;
+            border-radius: 2px;
+            bottom: 14px;
+            right: 12px;
+            transform: rotate(45deg);
+            box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.15);
+        }
+
+        /* ── Logo MiguelTube (triángulo play) ── */
+        .logo-tube {
+            background: linear-gradient(135deg, #ff0033 0%, #cc0000 100%);
+        }
+
+        .logo-tube::before {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 0;
+            border-left: 24px solid white;
+            border-top: 14px solid transparent;
+            border-bottom: 14px solid transparent;
+            margin-left: 4px;
+            filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+        }
+
+        .logo-tube::after {
+            content: '';
+            position: absolute;
+            inset: 4px;
+            border-radius: 10px;
+            border: 2px solid rgba(255, 255, 255, 0.08);
+        }
+
+        /* ── Logo Bloc de Notas (libreta) ── */
+        .logo-notes {
+            background: linear-gradient(135deg, #f9a825 0%, #f57f17 100%);
+        }
+
+        .logo-notes::before {
+            content: '';
+            position: absolute;
+            width: 30px;
+            height: 38px;
+            background: white;
+            border-radius: 4px 4px 0 0;
+            top: 10px;
+            left: 15px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .logo-notes::after {
+            content: '✎';
+            position: absolute;
+            font-size: 20px;
+            color: #f57f17;
+            top: 14px;
+            left: 20px;
+            font-weight: bold;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+        }
+
+        /* ── Logo Calculadora ── */
+        .logo-calc {
+            background: linear-gradient(135deg, #2d3436 0%, #1a1a2e 100%);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .logo-calc::before {
+            content: '789÷456×123−0.=+';
+            position: absolute;
+            font-size: 7px;
+            font-weight: 700;
+            color: rgba(255, 255, 255, 0.15);
+            letter-spacing: 0.5px;
+            line-height: 1.2;
+            text-align: center;
+            top: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-family: 'Courier New', monospace;
+        }
+
+        .logo-calc::after {
+            content: '=';
+            position: absolute;
+            font-size: 26px;
+            font-weight: 300;
+            color: #58a6ff;
+            bottom: 6px;
+            right: 14px;
+            opacity: 0.4;
+        }
+
+        /* ── Logo Configuración (engranaje) ── */
+        .logo-settings {
+            background: linear-gradient(135deg, #4a4a4a 0%, #2d2d2d 100%);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .logo-settings::before {
+            content: '';
+            position: absolute;
+            width: 22px;
+            height: 22px;
+            border: 4px solid #a0a0a0;
+            border-radius: 50%;
+            top: 14px;
+            left: 14px;
+            box-shadow: 0 0 0 3px #2d2d2d;
+        }
+
+        .logo-settings::after {
+            content: '';
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background: #a0a0a0;
+            border-radius: 50%;
+            top: 21px;
+            left: 21px;
+            box-shadow: 0 0 0 2px #2d2d2d;
+        }
+
+        /* ── Logo Papelera ── */
+        .logo-trash {
+            background: linear-gradient(135deg, #5a5a5a 0%, #3d3d3d 100%);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .logo-trash::before {
+            content: '';
+            position: absolute;
+            width: 30px;
+            height: 4px;
+            background: #7a7a7a;
+            border-radius: 2px 2px 0 0;
+            top: 14px;
+            left: 15px;
+            box-shadow: 0 2px 0 #5a5a5a;
+        }
+
+        .logo-trash::after {
+            content: '';
+            position: absolute;
+            width: 22px;
+            height: 28px;
+            background: #6a6a6a;
+            border-radius: 0 0 4px 4px;
+            top: 18px;
+            left: 19px;
+            box-shadow: inset 0 -4px 0 #4a4a4a;
         }
 
         /* ──────────────── BARRA DE TAREAS ──────────────── */
@@ -109,7 +309,6 @@
             flex-shrink: 0;
         }
 
-        /* Botón de inicio */
         #start-btn {
             width: 40px;
             height: 40px;
@@ -124,17 +323,18 @@
             align-items: center;
             justify-content: center;
         }
+
         #start-btn:hover {
             background: rgba(255, 255, 255, 0.08);
         }
 
-        /* Apps en la barra de tareas */
         #taskbar-apps {
             display: flex;
             gap: 0.2rem;
             flex: 1;
             justify-content: center;
         }
+
         .taskbar-app {
             width: 44px;
             height: 40px;
@@ -150,13 +350,16 @@
             justify-content: center;
             position: relative;
         }
+
         .taskbar-app:hover {
             background: rgba(255, 255, 255, 0.06);
             color: #ffffff;
         }
+
         .taskbar-app.active {
             color: #ffffff;
         }
+
         .taskbar-app.active::after {
             content: '';
             position: absolute;
@@ -167,7 +370,6 @@
             border-radius: 4px;
         }
 
-        /* Reloj y sistema */
         #taskbar-right {
             display: flex;
             align-items: center;
@@ -178,24 +380,27 @@
             letter-spacing: 0.02em;
             flex-shrink: 0;
         }
+
         #taskbar-clock {
             display: flex;
             flex-direction: column;
             align-items: flex-end;
             line-height: 1.3;
-            padding: 0 8px;
+            padding: 4px 10px;
             border-radius: 6px;
             cursor: pointer;
             transition: background 0.15s;
-            padding: 4px 10px;
         }
+
         #taskbar-clock:hover {
             background: rgba(255, 255, 255, 0.06);
         }
+
         #taskbar-clock .time {
             font-weight: 500;
             font-size: 0.82rem;
         }
+
         #taskbar-clock .date {
             font-size: 0.65rem;
             opacity: 0.7;
@@ -217,15 +422,22 @@
             display: none;
             flex-direction: column;
             overflow: hidden;
-            resize: both;
             animation: windowOpen 0.2s ease;
         }
+
         .window.open {
             display: flex;
         }
+
         @keyframes windowOpen {
-            from { opacity: 0; transform: scale(0.94) translateY(12px); }
-            to { opacity: 1; transform: scale(1) translateY(0); }
+            from {
+                opacity: 0;
+                transform: scale(0.94) translateY(12px);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
         }
 
         .window-header {
@@ -239,6 +451,7 @@
             cursor: default;
             min-height: 40px;
         }
+
         .window-title {
             display: flex;
             align-items: center;
@@ -247,6 +460,7 @@
             font-weight: 500;
             color: #e6edf3;
         }
+
         .window-title .icon {
             font-size: 0.95rem;
         }
@@ -255,6 +469,7 @@
             display: flex;
             gap: 0.3rem;
         }
+
         .window-controls button {
             width: 28px;
             height: 28px;
@@ -269,10 +484,12 @@
             justify-content: center;
             transition: background 0.15s, color 0.15s;
         }
+
         .window-controls button:hover {
             background: rgba(255, 255, 255, 0.06);
             color: #e6edf3;
         }
+
         .window-controls .close:hover {
             background: #da3633;
             color: white;
@@ -287,7 +504,7 @@
             line-height: 1.6;
         }
 
-        /* ──────────────── EJEMPLO DE VENTANA ──────────────── */
+        /* ──────────────── VENTANA BIENVENIDA ──────────────── */
         #welcome-window {
             width: 420px;
             height: 280px;
@@ -298,11 +515,31 @@
 
         /* ──────────────── RESPONSIVE ──────────────── */
         @media (max-width: 600px) {
-            .desktop-icon .icon { font-size: 2.2rem; }
-            .desktop-icon { width: 68px; height: 80px; }
-            #taskbar { padding: 0 0.6rem; height: 46px; }
-            #taskbar-clock .date { display: none; }
-            .window { min-width: 260px; }
+            .desktop-icon {
+                width: 72px;
+                height: 82px;
+            }
+            .icon-logo {
+                width: 48px;
+                height: 48px;
+            }
+            #taskbar {
+                padding: 0 0.6rem;
+                height: 46px;
+            }
+            #taskbar-clock .date {
+                display: none;
+            }
+            .window {
+                min-width: 260px;
+            }
+            #welcome-window {
+                width: 90%;
+                height: 60%;
+                top: 10%;
+                left: 5%;
+                transform: none;
+            }
         }
     </style>
 </head>
@@ -318,39 +555,40 @@
 
         <!-- Iconos del escritorio -->
         <div id="icons-area">
+
             <!-- MiguelNav -->
             <a href="https://miguelasgo-nav.onrender.com" target="_blank" class="desktop-icon">
-                <span class="icon">🔍</span>
+                <div class="icon-logo logo-nav"></div>
                 <span class="label">MiguelNav</span>
             </a>
 
             <!-- MiguelTube -->
             <a href="https://miguelasgo-tube.onrender.com" target="_blank" class="desktop-icon">
-                <span class="icon">📺</span>
+                <div class="icon-logo logo-tube"></div>
                 <span class="label">MiguelTube</span>
             </a>
 
-            <!-- Bloc de notas (ventana) -->
+            <!-- Bloc de notas -->
             <div class="desktop-icon" onclick="openWindow('notepad-window')">
-                <span class="icon">📝</span>
+                <div class="icon-logo logo-notes"></div>
                 <span class="label">Bloc de notas</span>
             </div>
 
-            <!-- Calculadora (ventana) -->
+            <!-- Calculadora -->
             <div class="desktop-icon" onclick="openWindow('calc-window')">
-                <span class="icon">🧮</span>
+                <div class="icon-logo logo-calc"></div>
                 <span class="label">Calculadora</span>
             </div>
 
-            <!-- Configuración (ventana) -->
+            <!-- Configuración -->
             <div class="desktop-icon" onclick="openWindow('settings-window')">
-                <span class="icon">⚙️</span>
+                <div class="icon-logo logo-settings"></div>
                 <span class="label">Configuración</span>
             </div>
 
             <!-- Papelera -->
             <div class="desktop-icon" onclick="openWindow('trash-window')">
-                <span class="icon">🗑️</span>
+                <div class="icon-logo logo-trash"></div>
                 <span class="label">Papelera</span>
             </div>
         </div>
@@ -501,21 +739,11 @@
             </button>
 
             <div id="taskbar-apps">
-                <button class="taskbar-app" onclick="openWindow('welcome-window')" title="Bienvenida">
-                    🏠
-                </button>
-                <button class="taskbar-app" onclick="openWindow('notepad-window')" title="Bloc de notas">
-                    📝
-                </button>
-                <button class="taskbar-app" onclick="openWindow('calc-window')" title="Calculadora">
-                    🧮
-                </button>
-                <button class="taskbar-app" onclick="openWindow('settings-window')" title="Configuración">
-                    ⚙️
-                </button>
-                <button class="taskbar-app" onclick="openWindow('trash-window')" title="Papelera">
-                    🗑️
-                </button>
+                <button class="taskbar-app" onclick="openWindow('welcome-window')" title="Bienvenida">🏠</button>
+                <button class="taskbar-app" onclick="openWindow('notepad-window')" title="Bloc de notas">📝</button>
+                <button class="taskbar-app" onclick="openWindow('calc-window')" title="Calculadora">🧮</button>
+                <button class="taskbar-app" onclick="openWindow('settings-window')" title="Configuración">⚙️</button>
+                <button class="taskbar-app" onclick="openWindow('trash-window')" title="Papelera">🗑️</button>
             </div>
 
             <div id="taskbar-right">
@@ -547,10 +775,8 @@
             const win = document.getElementById(id);
             if (win) {
                 win.classList.add('open');
-                // Activar en barra de tareas
-                document.querySelectorAll('.taskbar-app').forEach(app => {
-                    app.classList.remove('active');
-                });
+                // Traer al frente
+                win.style.zIndex = Date.now();
             }
         }
 
@@ -571,13 +797,13 @@
         function maximizeWindow(id) {
             const win = document.getElementById(id);
             if (win) {
-                // Alternar entre tamaño normal y maximizado
                 if (win.style.width === '100%' && win.style.height === '100%') {
                     win.style.width = '';
                     win.style.height = '';
                     win.style.top = '';
                     win.style.left = '';
                     win.style.transform = '';
+                    win.style.borderRadius = '12px';
                 } else {
                     win.style.width = '100%';
                     win.style.height = '100%';
@@ -596,6 +822,9 @@
             const windowEl = header.closest('.window');
             if (!windowEl || !windowEl.classList.contains('open')) return;
 
+            // Traer al frente
+            windowEl.style.zIndex = Date.now();
+
             const rect = windowEl.getBoundingClientRect();
             const offsetX = e.clientX - rect.left;
             const offsetY = e.clientY - rect.top;
@@ -603,7 +832,6 @@
             function onMouseMove(e) {
                 let x = e.clientX - offsetX;
                 let y = e.clientY - offsetY;
-                // Limitar dentro de la pantalla
                 const maxX = window.innerWidth - windowEl.offsetWidth;
                 const maxY = window.innerHeight - windowEl.offsetHeight - 52;
                 x = Math.max(0, Math.min(x, maxX));
@@ -625,7 +853,7 @@
         });
 
         // ──────────────── CALCULADORA ────────────────
-        let calcDisplay = document.getElementById('calc-display');
+        const calcDisplay = document.getElementById('calc-display');
         let calcExpression = '';
 
         function calcAppend(value) {
@@ -651,7 +879,6 @@
 
         // ──────────────── MENÚ INICIO ────────────────
         function toggleStartMenu() {
-            // Por ahora solo un placeholder
             alert('🚀 Menú Inicio (en desarrollo)');
         }
 
@@ -659,7 +886,6 @@
         document.addEventListener('keydown', function(e) {
             if (e.key === 'Escape') {
                 document.querySelectorAll('.window.open').forEach(win => {
-                    // No cerrar la ventana de bienvenida con ESC
                     if (win.id !== 'welcome-window') {
                         win.classList.remove('open');
                     }

@@ -95,7 +95,7 @@
             -webkit-box-orient: vertical;
         }
 
-        /* ──────────────── LOGOS EN CSS PURO ──────────────── */
+        /* ──────────────── LOGOS EN CSS PURO (ESCRITORIO) ──────────────── */
         .icon-logo {
             width: 60px;
             height: 60px;
@@ -123,7 +123,6 @@
         .logo-nav {
             background: linear-gradient(135deg, #4285f4 0%, #34a853 40%, #fbbc04 70%, #ea4335 100%);
         }
-
         .logo-nav::before {
             content: '';
             position: absolute;
@@ -135,7 +134,6 @@
             left: 14px;
             box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.2);
         }
-
         .logo-nav::after {
             content: '';
             position: absolute;
@@ -153,7 +151,6 @@
         .logo-tube {
             background: linear-gradient(135deg, #ff0033 0%, #cc0000 100%);
         }
-
         .logo-tube::before {
             content: '';
             position: absolute;
@@ -165,7 +162,6 @@
             margin-left: 4px;
             filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
         }
-
         .logo-tube::after {
             content: '';
             position: absolute;
@@ -178,7 +174,6 @@
         .logo-notes {
             background: linear-gradient(135deg, #f9a825 0%, #f57f17 100%);
         }
-
         .logo-notes::before {
             content: '';
             position: absolute;
@@ -190,7 +185,6 @@
             left: 15px;
             box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
         }
-
         .logo-notes::after {
             content: '✎';
             position: absolute;
@@ -207,7 +201,6 @@
             background: linear-gradient(135deg, #2d3436 0%, #1a1a2e 100%);
             border: 1px solid rgba(255, 255, 255, 0.06);
         }
-
         .logo-calc::before {
             content: '789÷456×123−0.=+';
             position: absolute;
@@ -222,7 +215,6 @@
             transform: translateX(-50%);
             font-family: 'Courier New', monospace;
         }
-
         .logo-calc::after {
             content: '=';
             position: absolute;
@@ -239,7 +231,6 @@
             background: linear-gradient(135deg, #4a4a4a 0%, #2d2d2d 100%);
             border: 1px solid rgba(255, 255, 255, 0.05);
         }
-
         .logo-settings::before {
             content: '';
             position: absolute;
@@ -251,7 +242,6 @@
             left: 14px;
             box-shadow: 0 0 0 3px #2d2d2d;
         }
-
         .logo-settings::after {
             content: '';
             position: absolute;
@@ -269,7 +259,6 @@
             background: linear-gradient(135deg, #5a5a5a 0%, #3d3d3d 100%);
             border: 1px solid rgba(255, 255, 255, 0.05);
         }
-
         .logo-trash::before {
             content: '';
             position: absolute;
@@ -281,7 +270,6 @@
             left: 15px;
             box-shadow: 0 2px 0 #5a5a5a;
         }
-
         .logo-trash::after {
             content: '';
             position: absolute;
@@ -292,171 +280,6 @@
             top: 18px;
             left: 19px;
             box-shadow: inset 0 -4px 0 #4a4a4a;
-        }
-
-        /* ──────────────── LOGOS EN MINIATURA PARA LA BARRA ──────────────── */
-        .icon-logo-sm {
-            width: 32px;
-            height: 32px;
-            border-radius: 8px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 0;
-            position: relative;
-            flex-shrink: 0;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
-            transition: transform 0.2s ease;
-        }
-
-        .taskbar-app:hover .icon-logo-sm {
-            transform: scale(1.08);
-        }
-
-        /* Mini logos (heredan los mismos estilos pero escalados) */
-        .logo-nav-sm {
-            background: linear-gradient(135deg, #4285f4 0%, #34a853 40%, #fbbc04 70%, #ea4335 100%);
-        }
-        .logo-nav-sm::before {
-            content: '';
-            position: absolute;
-            width: 12px;
-            height: 12px;
-            border: 2px solid white;
-            border-radius: 50%;
-            top: 6px;
-            left: 7px;
-        }
-        .logo-nav-sm::after {
-            content: '';
-            position: absolute;
-            width: 8px;
-            height: 2px;
-            background: white;
-            border-radius: 2px;
-            bottom: 7px;
-            right: 6px;
-            transform: rotate(45deg);
-        }
-
-        .logo-tube-sm {
-            background: linear-gradient(135deg, #ff0033 0%, #cc0000 100%);
-        }
-        .logo-tube-sm::before {
-            content: '';
-            position: absolute;
-            width: 0;
-            height: 0;
-            border-left: 14px solid white;
-            border-top: 8px solid transparent;
-            border-bottom: 8px solid transparent;
-            margin-left: 2px;
-        }
-
-        .logo-notes-sm {
-            background: linear-gradient(135deg, #f9a825 0%, #f57f17 100%);
-        }
-        .logo-notes-sm::before {
-            content: '';
-            position: absolute;
-            width: 16px;
-            height: 20px;
-            background: white;
-            border-radius: 2px 2px 0 0;
-            top: 5px;
-            left: 8px;
-        }
-        .logo-notes-sm::after {
-            content: '✎';
-            position: absolute;
-            font-size: 12px;
-            color: #f57f17;
-            top: 7px;
-            left: 10px;
-            font-weight: bold;
-        }
-
-        .logo-calc-sm {
-            background: linear-gradient(135deg, #2d3436 0%, #1a1a2e 100%);
-            border: 1px solid rgba(255, 255, 255, 0.06);
-        }
-        .logo-calc-sm::before {
-            content: '789÷456×123−0.=+';
-            position: absolute;
-            font-size: 4px;
-            font-weight: 700;
-            color: rgba(255, 255, 255, 0.15);
-            letter-spacing: 0.3px;
-            line-height: 1.2;
-            text-align: center;
-            top: 6px;
-            left: 50%;
-            transform: translateX(-50%);
-            font-family: 'Courier New', monospace;
-        }
-        .logo-calc-sm::after {
-            content: '=';
-            position: absolute;
-            font-size: 14px;
-            font-weight: 300;
-            color: #58a6ff;
-            bottom: 3px;
-            right: 7px;
-            opacity: 0.4;
-        }
-
-        .logo-settings-sm {
-            background: linear-gradient(135deg, #4a4a4a 0%, #2d2d2d 100%);
-            border: 1px solid rgba(255, 255, 255, 0.05);
-        }
-        .logo-settings-sm::before {
-            content: '';
-            position: absolute;
-            width: 12px;
-            height: 12px;
-            border: 2px solid #a0a0a0;
-            border-radius: 50%;
-            top: 8px;
-            left: 8px;
-            box-shadow: 0 0 0 2px #2d2d2d;
-        }
-        .logo-settings-sm::after {
-            content: '';
-            position: absolute;
-            width: 4px;
-            height: 4px;
-            background: #a0a0a0;
-            border-radius: 50%;
-            top: 12px;
-            left: 12px;
-            box-shadow: 0 0 0 1px #2d2d2d;
-        }
-
-        .logo-trash-sm {
-            background: linear-gradient(135deg, #5a5a5a 0%, #3d3d3d 100%);
-            border: 1px solid rgba(255, 255, 255, 0.05);
-        }
-        .logo-trash-sm::before {
-            content: '';
-            position: absolute;
-            width: 16px;
-            height: 2px;
-            background: #7a7a7a;
-            border-radius: 2px 2px 0 0;
-            top: 8px;
-            left: 8px;
-            box-shadow: 0 2px 0 #5a5a5a;
-        }
-        .logo-trash-sm::after {
-            content: '';
-            position: absolute;
-            width: 12px;
-            height: 14px;
-            background: #6a6a6a;
-            border-radius: 0 0 2px 2px;
-            top: 10px;
-            left: 10px;
-            box-shadow: inset 0 -2px 0 #4a4a4a;
         }
 
         /* ──────────────── BARRA DE TAREAS ──────────────── */
@@ -542,6 +365,17 @@
             bottom: 2px;
             height: 2px;
             border-radius: 4px;
+        }
+
+        /* Iconos SVG en la barra */
+        .taskbar-icon {
+            width: 28px;
+            height: 28px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
         }
 
         #taskbar-right {
@@ -882,7 +716,7 @@
                         <span style="color:#8b949e;font-size:0.8rem;">Miguelasgo OS v1.0</span>
                     </div>
                     <div style="margin-top:0.8rem;color:#8b949e;font-size:0.8rem;border-top:1px solid rgba(255,255,255,0.04);padding-top:0.8rem;">
-                        <p>👤 Usuario: <strong style="color:#c9d1d9;">Usuario</strong></p>
+                        <p>👤 Usuario: <strong style="color:#c9d1d9;">Miguel</strong></p>
                         <p>🔒 Seguridad: <span style="color:#3fb950;">Protegido</span></p>
                     </div>
                 </div>
@@ -905,7 +739,7 @@
         </div>
 
         <!-- ══════════════════════════════════════════
-        BARRA DE TAREAS CON LOGOS CSS
+        BARRA DE TAREAS CON ICONOS SVG
         ══════════════════════════════════════════ -->
         <div id="taskbar">
             <button id="start-btn" onclick="toggleStartMenu()" title="Inicio">
@@ -915,29 +749,60 @@
             </button>
 
             <div id="taskbar-apps">
-                <!-- Bienvenida -->
-                <button class="taskbar-app active" onclick="toggleWindow('welcome-window')" data-window="welcome" title="Bienvenida">
-                    <div class="icon-logo-sm logo-nav-sm"></div>
+                <!-- Bienvenida (Nav) -->
+                <button class="taskbar-app active" onclick="toggleWindow('welcome-window')" data-window="welcome" title="Inicio">
+                    <div class="taskbar-icon" style="background:linear-gradient(135deg,#4285f4,#34a853,#fbbc04,#ea4335);border-radius:6px;position:relative;">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="11" cy="11" r="7"/>
+                            <line x1="16" y1="16" x2="22" y2="22"/>
+                        </svg>
+                    </div>
                 </button>
 
                 <!-- Bloc de notas -->
                 <button class="taskbar-app" onclick="toggleWindow('notepad-window')" data-window="notepad" title="Bloc de notas">
-                    <div class="icon-logo-sm logo-notes-sm"></div>
+                    <div class="taskbar-icon" style="background:linear-gradient(135deg,#f9a825,#f57f17);border-radius:6px;position:relative;">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="white" stroke="#f57f17" stroke-width="1">
+                            <rect x="4" y="2" width="16" height="20" rx="2" fill="white"/>
+                            <line x1="8" y1="6" x2="16" y2="6" stroke="#f57f17" stroke-width="2"/>
+                            <line x1="8" y1="10" x2="16" y2="10" stroke="#f57f17" stroke-width="2"/>
+                            <line x1="8" y1="14" x2="12" y2="14" stroke="#f57f17" stroke-width="2"/>
+                            <text x="11" y="19" font-size="8" fill="#f57f17" font-weight="bold">✎</text>
+                        </svg>
+                    </div>
                 </button>
 
                 <!-- Calculadora -->
                 <button class="taskbar-app" onclick="toggleWindow('calc-window')" data-window="calc" title="Calculadora">
-                    <div class="icon-logo-sm logo-calc-sm"></div>
+                    <div class="taskbar-icon" style="background:linear-gradient(135deg,#2d3436,#1a1a2e);border-radius:6px;border:1px solid rgba(255,255,255,0.1);position:relative;">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#58a6ff" stroke-width="1.5">
+                            <rect x="4" y="2" width="16" height="20" rx="2" stroke="#8b949e"/>
+                            <line x1="8" y1="6" x2="16" y2="6" stroke="#8b949e"/>
+                            <text x="7" y="12" font-size="5" fill="#8b949e">789</text>
+                            <text x="7" y="16" font-size="5" fill="#8b949e">456</text>
+                            <text x="7" y="20" font-size="5" fill="#8b949e">123</text>
+                        </svg>
+                    </div>
                 </button>
 
                 <!-- Configuración -->
                 <button class="taskbar-app" onclick="toggleWindow('settings-window')" data-window="settings" title="Configuración">
-                    <div class="icon-logo-sm logo-settings-sm"></div>
+                    <div class="taskbar-icon" style="background:linear-gradient(135deg,#4a4a4a,#2d2d2d);border-radius:6px;border:1px solid rgba(255,255,255,0.05);position:relative;">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#a0a0a0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="3"/>
+                            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+                        </svg>
+                    </div>
                 </button>
 
                 <!-- Papelera -->
                 <button class="taskbar-app" onclick="toggleWindow('trash-window')" data-window="trash" title="Papelera">
-                    <div class="icon-logo-sm logo-trash-sm"></div>
+                    <div class="taskbar-icon" style="background:linear-gradient(135deg,#5a5a5a,#3d3d3d);border-radius:6px;border:1px solid rgba(255,255,255,0.05);position:relative;">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#a0a0a0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="3 6 5 6 21 6"/>
+                            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                        </svg>
+                    </div>
                 </button>
             </div>
 

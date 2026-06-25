@@ -123,6 +123,7 @@
         .logo-nav {
             background: linear-gradient(135deg, #4285f4 0%, #34a853 40%, #fbbc04 70%, #ea4335 100%);
         }
+
         .logo-nav::before {
             content: '';
             position: absolute;
@@ -134,6 +135,7 @@
             left: 14px;
             box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.2);
         }
+
         .logo-nav::after {
             content: '';
             position: absolute;
@@ -151,6 +153,7 @@
         .logo-tube {
             background: linear-gradient(135deg, #ff0033 0%, #cc0000 100%);
         }
+
         .logo-tube::before {
             content: '';
             position: absolute;
@@ -162,6 +165,7 @@
             margin-left: 4px;
             filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
         }
+
         .logo-tube::after {
             content: '';
             position: absolute;
@@ -174,6 +178,7 @@
         .logo-notes {
             background: linear-gradient(135deg, #f9a825 0%, #f57f17 100%);
         }
+
         .logo-notes::before {
             content: '';
             position: absolute;
@@ -185,6 +190,7 @@
             left: 15px;
             box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
         }
+
         .logo-notes::after {
             content: '✎';
             position: absolute;
@@ -201,6 +207,7 @@
             background: linear-gradient(135deg, #2d3436 0%, #1a1a2e 100%);
             border: 1px solid rgba(255, 255, 255, 0.06);
         }
+
         .logo-calc::before {
             content: '789÷456×123−0.=+';
             position: absolute;
@@ -215,6 +222,7 @@
             transform: translateX(-50%);
             font-family: 'Courier New', monospace;
         }
+
         .logo-calc::after {
             content: '=';
             position: absolute;
@@ -231,6 +239,7 @@
             background: linear-gradient(135deg, #4a4a4a 0%, #2d2d2d 100%);
             border: 1px solid rgba(255, 255, 255, 0.05);
         }
+
         .logo-settings::before {
             content: '';
             position: absolute;
@@ -242,6 +251,7 @@
             left: 14px;
             box-shadow: 0 0 0 3px #2d2d2d;
         }
+
         .logo-settings::after {
             content: '';
             position: absolute;
@@ -259,6 +269,7 @@
             background: linear-gradient(135deg, #5a5a5a 0%, #3d3d3d 100%);
             border: 1px solid rgba(255, 255, 255, 0.05);
         }
+
         .logo-trash::before {
             content: '';
             position: absolute;
@@ -270,6 +281,7 @@
             left: 15px;
             box-shadow: 0 2px 0 #5a5a5a;
         }
+
         .logo-trash::after {
             content: '';
             position: absolute;
@@ -280,6 +292,18 @@
             top: 18px;
             left: 19px;
             box-shadow: inset 0 -4px 0 #4a4a4a;
+        }
+
+        /* ── Logo Terminal ── */
+        .logo-terminal {
+            background: linear-gradient(135deg, #2d333b 0%, #0d1117 100%);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .logo-terminal svg {
+            width: 32px;
+            height: 32px;
+            stroke: #58a6ff;
         }
 
         /* ──────────────── BARRA DE TAREAS ──────────────── */
@@ -367,7 +391,6 @@
             border-radius: 4px;
         }
 
-        /* Iconos SVG en la barra */
         .taskbar-icon {
             width: 28px;
             height: 28px;
@@ -514,6 +537,111 @@
             line-height: 1.6;
         }
 
+        /* ──────────────── TERMINAL ──────────────── */
+        #terminal-window {
+            width: 680px;
+            height: 440px;
+            top: 18%;
+            left: 15%;
+            background: rgba(13, 17, 23, 0.96);
+            backdrop-filter: blur(28px) saturate(1.3);
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            box-shadow: 0 24px 80px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.04);
+        }
+
+        #terminal-output {
+            flex: 1;
+            padding: 0.8rem 1rem;
+            font-family: 'Cascadia Code', 'Fira Code', 'Courier New', monospace;
+            font-size: 0.82rem;
+            line-height: 1.6;
+            color: #e6edf3;
+            overflow-y: auto;
+            background: rgba(0, 0, 0, 0.2);
+            white-space: pre-wrap;
+            word-break: break-all;
+        }
+
+        #terminal-output .line {
+            display: block;
+            padding: 0.1rem 0;
+        }
+
+        #terminal-output .input-line {
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        #terminal-output .input-line .prompt {
+            color: #58a6ff;
+            font-weight: 600;
+        }
+
+        #terminal-output .error {
+            color: #f85149;
+        }
+        #terminal-output .success {
+            color: #3fb950;
+        }
+        #terminal-output .warning {
+            color: #d29922;
+        }
+        #terminal-output .info {
+            color: #58a6ff;
+        }
+        #terminal-output .dim {
+            color: #8b949e;
+        }
+
+        #terminal-output::-webkit-scrollbar {
+            width: 4px;
+        }
+        #terminal-output::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        #terminal-output::-webkit-scrollbar-thumb {
+            background: #2d333b;
+            border-radius: 2px;
+        }
+
+        #terminal-input-line {
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+            padding: 0.3rem 1rem 0.8rem 1rem;
+            background: rgba(0, 0, 0, 0.2);
+            border-top: 1px solid rgba(255, 255, 255, 0.04);
+            flex-shrink: 0;
+        }
+
+        #terminal-input-line .prompt {
+            color: #58a6ff;
+            font-weight: 600;
+            font-family: 'Cascadia Code', 'Fira Code', monospace;
+            font-size: 0.82rem;
+            white-space: nowrap;
+        }
+
+        #terminal-input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            outline: none;
+            color: #e6edf3;
+            font-family: 'Cascadia Code', 'Fira Code', monospace;
+            font-size: 0.82rem;
+            caret-color: #58a6ff;
+            padding: 0.2rem 0;
+            min-width: 0;
+        }
+
+        #terminal-input:focus {
+            border: none;
+            outline: none;
+        }
+
         /* ──────────────── VENTANA BIENVENIDA ──────────────── */
         #welcome-window {
             width: 420px;
@@ -549,6 +677,12 @@
                 top: 10%;
                 left: 5%;
                 transform: none;
+            }
+            #terminal-window {
+                width: 95%;
+                height: 70%;
+                top: 10%;
+                left: 2.5%;
             }
         }
     </style>
@@ -590,6 +724,17 @@
                 <span class="label">Calculadora</span>
             </div>
 
+            <!-- Terminal -->
+            <div class="desktop-icon" onclick="openWindow('terminal-window')">
+                <div class="icon-logo logo-terminal">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="#58a6ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="4 17 10 11 4 5"/>
+                        <line x1="12" y1="19" x2="20" y2="19"/>
+                    </svg>
+                </div>
+                <span class="label">Terminal</span>
+            </div>
+
             <!-- Configuración -->
             <div class="desktop-icon" onclick="openWindow('settings-window')">
                 <div class="icon-logo logo-settings"></div>
@@ -629,7 +774,8 @@
                     🔍 <strong>MiguelNav</strong> — Buscador personal<br>
                     📺 <strong>MiguelTube</strong> — Tu plataforma de vídeos<br>
                     📝 <strong>Bloc de notas</strong> — Toma notas rápidas<br>
-                    🧮 <strong>Calculadora</strong> — Operaciones básicas
+                    🧮 <strong>Calculadora</strong> — Operaciones básicas<br>
+                    🖥️ <strong>Terminal</strong> — Línea de comandos
                 </p>
             </div>
         </div>
@@ -683,6 +829,25 @@
             </div>
         </div>
 
+        <!-- Ventana: Terminal -->
+        <div id="terminal-window" class="window" data-window="terminal" style="width:680px;height:440px;top:18%;left:15%;">
+            <div class="window-header" data-drag="true">
+                <span class="window-title">
+                    <span class="icon">🖥️</span> Terminal
+                </span>
+                <div class="window-controls">
+                    <button onclick="minimizeWindow('terminal-window')">─</button>
+                    <button onclick="maximizeWindow('terminal-window')">☐</button>
+                    <button class="close" onclick="closeWindow('terminal-window')">✕</button>
+                </div>
+            </div>
+            <div id="terminal-output"></div>
+            <div id="terminal-input-line">
+                <span class="prompt" id="terminal-prompt">miguel@miguelasgo-os:~$</span>
+                <input id="terminal-input" type="text" autofocus>
+            </div>
+        </div>
+
         <!-- Ventana: Configuración -->
         <div id="settings-window" class="window" data-window="settings" style="width:480px;height:360px;top:20%;left:25%;">
             <div class="window-header" data-drag="true">
@@ -713,10 +878,10 @@
                     </div>
                     <div style="display:flex;justify-content:space-between;align-items:center;padding:0.4rem 0;border-bottom:1px solid rgba(255,255,255,0.04);">
                         <span style="color:#c9d1d9;">🖥️ Escritorio</span>
-                        <span style="color:#8b949e;font-size:0.8rem;">Miguelasgo OS v1.0</span>
+                        <span style="color:#8b949e;font-size:0.8rem;">Miguelasgo OS v1.1</span>
                     </div>
                     <div style="margin-top:0.8rem;color:#8b949e;font-size:0.8rem;border-top:1px solid rgba(255,255,255,0.04);padding-top:0.8rem;">
-                        <p>👤 Usuario: <strong style="color:#c9d1d9;">Miguel</strong></p>
+                        <p>👤 Usuario: <strong style="color:#c9d1d9;">miguel</strong></p>
                         <p>🔒 Seguridad: <span style="color:#3fb950;">Protegido</span></p>
                     </div>
                 </div>
@@ -785,6 +950,16 @@
                     </div>
                 </button>
 
+                <!-- Terminal -->
+                <button class="taskbar-app" onclick="toggleWindow('terminal-window')" data-window="terminal" title="Terminal">
+                    <div class="taskbar-icon" style="background:linear-gradient(135deg,#2d333b,#0d1117);border-radius:6px;border:1px solid rgba(255,255,255,0.05);position:relative;">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#58a6ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="4 17 10 11 4 5"/>
+                            <line x1="12" y1="19" x2="20" y2="19"/>
+                        </svg>
+                    </div>
+                </button>
+
                 <!-- Configuración -->
                 <button class="taskbar-app" onclick="toggleWindow('settings-window')" data-window="settings" title="Configuración">
                     <div class="taskbar-icon" style="background:linear-gradient(135deg,#4a4a4a,#2d2d2d);border-radius:6px;border:1px solid rgba(255,255,255,0.05);position:relative;">
@@ -838,6 +1013,17 @@
             win.classList.add('open');
             win.style.zIndex = Date.now();
             updateTaskbar(id);
+
+            // Si es la terminal, inicializarla y enfocar
+            if (id === 'terminal-window') {
+                setTimeout(() => {
+                    if (!window.terminalInstance) {
+                        initTerminal();
+                    }
+                    const input = document.getElementById('terminal-input');
+                    if (input) input.focus();
+                }, 150);
+            }
         }
 
         function closeWindow(id) {
@@ -890,6 +1076,12 @@
                 win.classList.remove('minimized');
                 win.classList.add('open');
                 win.style.zIndex = Date.now();
+                if (id === 'terminal-window') {
+                    setTimeout(() => {
+                        const input = document.getElementById('terminal-input');
+                        if (input) input.focus();
+                    }, 150);
+                }
             } else {
                 openWindow(id);
             }
@@ -993,6 +1185,444 @@
         // ──────────────── INICIALIZAR ────────────────
         document.addEventListener('DOMContentLoaded', function() {
             updateTaskbar('welcome-window');
+        });
+
+        // ══════════════════════════════════════════
+        // TERMINAL
+        // ══════════════════════════════════════════
+        class Terminal {
+            constructor(outputId, inputId) {
+                this.output = document.getElementById(outputId);
+                this.input = document.getElementById(inputId);
+                this.history = [];
+                this.historyIndex = -1;
+                this.currentDir = '/home/miguel';
+                this.filesystem = {
+                    '/home/miguel': {
+                        type: 'dir',
+                        content: {
+                            'Documentos': { type: 'dir', content: {} },
+                            'Descargas': { type: 'dir', content: {} },
+                            'README.md': { type: 'file', content: '# Miguelasgo OS\nBienvenido a tu sistema operativo.' },
+                            'nota.txt': { type: 'file', content: 'Hola mundo desde la terminal!' }
+                        }
+                    },
+                    '/home': {
+                        type: 'dir',
+                        content: {
+                            'miguel': { type: 'dir', content: {} }
+                        }
+                    },
+                    '/': {
+                        type: 'dir',
+                        content: {
+                            'home': { type: 'dir', content: {} },
+                            'usr': { type: 'dir', content: {} },
+                            'etc': { type: 'dir', content: {} }
+                        }
+                    }
+                };
+                this.setupInput();
+                this.printWelcome();
+            }
+
+            getCurrentDirContent() {
+                const parts = this.currentDir.split('/').filter(Boolean);
+                let current = this.filesystem['/'];
+                for (const part of parts) {
+                    if (current.content[part]) {
+                        current = current.content[part];
+                    } else {
+                        return null;
+                    }
+                }
+                return current;
+            }
+
+            getPathContent(path) {
+                const parts = path.split('/').filter(Boolean);
+                let current = this.filesystem['/'];
+                for (const part of parts) {
+                    if (current.content[part]) {
+                        current = current.content[part];
+                    } else {
+                        return null;
+                    }
+                }
+                return current;
+            }
+
+            resolvePath(path) {
+                if (path === '~' || path === '') {
+                    return '/home/miguel';
+                }
+                if (path.startsWith('/')) {
+                    return path;
+                }
+                if (this.currentDir === '/') {
+                    return '/' + path;
+                }
+                return this.currentDir + '/' + path;
+            }
+
+            printWelcome() {
+                this.println('');
+                this.println('  ╔═══════════════════════════════════════════╗', 'info');
+                this.println('  ║   🐧  Miguelasgo OS Terminal v1.0        ║', 'info');
+                this.println('  ║   Escribe "help" para ver los comandos   ║', 'info');
+                this.println('  ╚═══════════════════════════════════════════╝', 'info');
+                this.println('');
+                this.printPrompt();
+            }
+
+            printPrompt() {
+                const user = 'miguel';
+                const host = 'miguelasgo-os';
+                const dir = this.currentDir === '/home/miguel' ? '~' : this.currentDir;
+                const promptEl = document.getElementById('terminal-prompt');
+                if (promptEl) {
+                    promptEl.textContent = `${user}@${host}:${dir}$`;
+                }
+                this.input.value = '';
+                this.input.focus();
+                this.output.scrollTop = this.output.scrollHeight;
+            }
+
+            println(text, className = '') {
+                const line = document.createElement('div');
+                line.className = `line ${className}`;
+                line.textContent = text;
+                this.output.appendChild(line);
+                this.output.scrollTop = this.output.scrollHeight;
+            }
+
+            print(text, className = '') {
+                const line = document.createElement('span');
+                line.className = className;
+                line.textContent = text;
+                this.output.appendChild(line);
+                this.output.scrollTop = this.output.scrollHeight;
+            }
+
+            setupInput() {
+                this.input.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter') {
+                        const command = this.input.value.trim();
+                        this.history.push(command);
+                        this.historyIndex = this.history.length;
+                        // Mostrar el comando en la terminal
+                        const user = 'miguel';
+                        const host = 'miguelasgo-os';
+                        const dir = this.currentDir === '/home/miguel' ? '~' : this.currentDir;
+                        const line = document.createElement('div');
+                        line.className = 'line input-line';
+                        line.innerHTML = `<span class="prompt">${user}@${host}:${dir}$</span> ${this.escapeHtml(command)}`;
+                        this.output.appendChild(line);
+                        this.executeCommand(command);
+                        this.printPrompt();
+                    } else if (e.key === 'ArrowUp') {
+                        e.preventDefault();
+                        if (this.historyIndex > 0) {
+                            this.historyIndex--;
+                            this.input.value = this.history[this.historyIndex] || '';
+                        }
+                    } else if (e.key === 'ArrowDown') {
+                        e.preventDefault();
+                        if (this.historyIndex < this.history.length - 1) {
+                            this.historyIndex++;
+                            this.input.value = this.history[this.historyIndex] || '';
+                        } else {
+                            this.historyIndex = this.history.length;
+                            this.input.value = '';
+                        }
+                    }
+                });
+            }
+
+            escapeHtml(text) {
+                const div = document.createElement('div');
+                div.textContent = text;
+                return div.innerHTML;
+            }
+
+            executeCommand(command) {
+                const args = command.split(' ');
+                const cmd = args[0].toLowerCase();
+                const rest = args.slice(1);
+
+                switch (cmd) {
+                    case 'help':
+                        this.showHelp();
+                        break;
+                    case 'echo':
+                        this.println(rest.join(' '));
+                        break;
+                    case 'clear':
+                    case 'cls':
+                        this.output.innerHTML = '';
+                        break;
+                    case 'date':
+                        this.println(new Date().toString());
+                        break;
+                    case 'whoami':
+                        this.println('miguel');
+                        break;
+                    case 'pwd':
+                        this.println(this.currentDir);
+                        break;
+                    case 'ls':
+                        this.ls(rest[0]);
+                        break;
+                    case 'cd':
+                        this.cd(rest[0]);
+                        break;
+                    case 'mkdir':
+                        this.mkdir(rest[0]);
+                        break;
+                    case 'touch':
+                        this.touch(rest[0]);
+                        break;
+                    case 'cat':
+                        this.cat(rest[0]);
+                        break;
+                    case 'neofetch':
+                        this.neofetch();
+                        break;
+                    case 'uptime':
+                        this.uptime();
+                        break;
+                    case 'uname':
+                        this.println('Miguelasgo OS v1.0 - Linux 6.8.0');
+                        break;
+                    case 'os':
+                        this.println('Miguelasgo OS v1.0 "Dark Star"');
+                        break;
+                    case 'open':
+                        this.openApp(rest[0]);
+                        break;
+                    case 'exit':
+                        this.println('👋 Cerrando terminal...', 'warning');
+                        setTimeout(() => {
+                            const win = document.getElementById('terminal-window');
+                            if (win) {
+                                win.classList.remove('open');
+                                updateTaskbar('terminal-window');
+                            }
+                        }, 500);
+                        break;
+                    case '':
+                        break;
+                    default:
+                        this.println(`❌ Comando no encontrado: ${cmd}`, 'error');
+                        this.println('   Escribe "help" para ver los comandos disponibles', 'dim');
+                }
+            }
+
+            showHelp() {
+                this.println('');
+                this.println('  📋 COMANDOS DISPONIBLES:', 'info');
+                this.println('');
+                this.println('  ─── Sistema ───', 'dim');
+                this.println('  help       Muestra esta ayuda');
+                this.println('  clear      Limpia la terminal');
+                this.println('  date       Muestra la fecha y hora');
+                this.println('  whoami     Muestra el usuario actual');
+                this.println('  uptime     Tiempo de actividad del sistema');
+                this.println('  neofetch   Muestra información del sistema');
+                this.println('  os         Muestra el nombre del OS');
+                this.println('  uname      Muestra información del kernel');
+                this.println('  exit       Cierra la terminal');
+                this.println('');
+                this.println('  ─── Navegación de archivos ───', 'dim');
+                this.println('  pwd        Muestra el directorio actual');
+                this.println('  ls         Lista archivos y carpetas');
+                this.println('  cd <dir>   Cambia de directorio');
+                this.println('  mkdir <name> Crea una carpeta');
+                this.println('  touch <file> Crea un archivo vacío');
+                this.println('  cat <file>  Muestra el contenido de un archivo');
+                this.println('');
+                this.println('  ─── Aplicaciones ───', 'dim');
+                this.println('  open <app>  Abre una aplicación:');
+                this.println('    notepad   Bloc de notas');
+                this.println('    calc      Calculadora');
+                this.println('    settings  Configuración');
+                this.println('    trash     Papelera');
+                this.println('    nav       MiguelNav');
+                this.println('    tube      MiguelTube');
+                this.println('    welcome   Bienvenida');
+                this.println('    terminal  Terminal');
+                this.println('');
+                this.println('  ─── Utilidades ───', 'dim');
+                this.println('  echo <text>  Muestra texto');
+                this.println('  os           Muestra el nombre del sistema');
+            }
+
+            ls(path) {
+                const target = path ? this.resolvePath(path) : this.currentDir;
+                const content = this.getPathContent(target);
+                if (!content) {
+                    this.println(`❌ No existe: ${target}`, 'error');
+                    return;
+                }
+                if (content.type === 'file') {
+                    this.println(`📄 ${path || 'archivo'}`, 'info');
+                    return;
+                }
+                const items = Object.keys(content.content);
+                if (items.length === 0) {
+                    this.println('(vacío)', 'dim');
+                    return;
+                }
+                const dirs = items.filter(k => content.content[k].type === 'dir');
+                const files = items.filter(k => content.content[k].type === 'file');
+                if (dirs.length) {
+                    this.println('📁 ' + dirs.join('  '), 'info');
+                }
+                if (files.length) {
+                    this.println('📄 ' + files.join('  '));
+                }
+            }
+
+            cd(path) {
+                if (!path) {
+                    this.currentDir = '/home/miguel';
+                    return;
+                }
+                if (path === '..') {
+                    if (this.currentDir === '/') return;
+                    const parts = this.currentDir.split('/').filter(Boolean);
+                    parts.pop();
+                    this.currentDir = '/' + parts.join('/');
+                    if (this.currentDir === '') this.currentDir = '/';
+                    return;
+                }
+                if (path === '~') {
+                    this.currentDir = '/home/miguel';
+                    return;
+                }
+                const target = this.resolvePath(path);
+                const content = this.getPathContent(target);
+                if (!content || content.type === 'file') {
+                    this.println(`❌ No existe: ${target}`, 'error');
+                    return;
+                }
+                this.currentDir = target;
+            }
+
+            mkdir(name) {
+                if (!name) { this.println('❌ Especifica un nombre', 'error'); return; }
+                const target = this.currentDir + '/' + name;
+                if (this.getPathContent(target)) {
+                    this.println(`❌ Ya existe: ${name}`, 'error');
+                    return;
+                }
+                const parent = this.getCurrentDirContent();
+                if (!parent) return;
+                parent.content[name] = { type: 'dir', content: {} };
+                this.println(`✅ Carpeta creada: ${name}`, 'success');
+            }
+
+            touch(name) {
+                if (!name) { this.println('❌ Especifica un nombre', 'error'); return; }
+                const target = this.currentDir + '/' + name;
+                if (this.getPathContent(target)) {
+                    this.println(`❌ Ya existe: ${name}`, 'error');
+                    return;
+                }
+                const parent = this.getCurrentDirContent();
+                if (!parent) return;
+                parent.content[name] = { type: 'file', content: '' };
+                this.println(`✅ Archivo creado: ${name}`, 'success');
+            }
+
+            cat(name) {
+                if (!name) { this.println('❌ Especifica un archivo', 'error'); return; }
+                const target = this.currentDir + '/' + name;
+                const content = this.getPathContent(target);
+                if (!content) {
+                    this.println(`❌ No existe: ${name}`, 'error');
+                    return;
+                }
+                if (content.type === 'dir') {
+                    this.println(`❌ ${name} es una carpeta`, 'error');
+                    return;
+                }
+                this.println(content.content || '(vacío)');
+            }
+
+            neofetch() {
+                this.println('');
+                this.println('  ╔═══════════════════════════════════════════╗', 'info');
+                this.println('  ║   🐧  Miguelasgo OS                     ║', 'info');
+                this.println('  ║   ─────────────────────────────          ║', 'dim');
+                this.println('  ║   OS: Miguelasgo OS v1.0 "Dark Star"    ║');
+                this.println('  ║   Kernel: Linux 6.8.0                    ║');
+                this.println('  ║   Shell: Miguelasgo Terminal v1.0        ║');
+                this.println('  ║   User: miguel                           ║');
+                this.println('  ║   Host: miguelasgo-os                    ║');
+                this.println('  ║   RAM: 512 MB / 2 GB                     ║');
+                this.println('  ║   Apps: 7 disponibles                    ║');
+                this.println('  ╚═══════════════════════════════════════════╝', 'info');
+                this.println('');
+            }
+
+            uptime() {
+                const seconds = Math.floor((Date.now() - 0) / 1000);
+                const days = Math.floor(seconds / 86400);
+                const hours = Math.floor((seconds % 86400) / 3600);
+                const minutes = Math.floor((seconds % 3600) / 60);
+                this.println(`🕐 Activo: ${days}d ${hours}h ${minutes}m`, 'info');
+            }
+
+            openApp(app) {
+                const apps = {
+                    'notepad': 'notepad-window',
+                    'calc': 'calc-window',
+                    'settings': 'settings-window',
+                    'trash': 'trash-window',
+                    'nav': 'welcome-window',
+                    'tube': 'welcome-window',
+                    'welcome': 'welcome-window',
+                    'terminal': 'terminal-window'
+                };
+                const id = apps[app.toLowerCase()];
+                if (id) {
+                    openWindow(id);
+                    this.println(`✅ Abriendo: ${app}`, 'success');
+                } else {
+                    this.println(`❌ Aplicación no encontrada: ${app}`, 'error');
+                    this.println('   Disponibles: notepad, calc, settings, trash, nav, tube, welcome, terminal', 'dim');
+                }
+            }
+        }
+
+        // ──────────────── INICIALIZAR TERMINAL ────────────────
+        let terminalInstance = null;
+
+        function initTerminal() {
+            if (!terminalInstance) {
+                terminalInstance = new Terminal('terminal-output', 'terminal-input');
+                window.terminalInstance = terminalInstance;
+            }
+        }
+
+        // Inicializar la terminal cuando se abre la ventana
+        document.addEventListener('DOMContentLoaded', function() {
+            const terminalWin = document.getElementById('terminal-window');
+            if (terminalWin) {
+                const observer = new MutationObserver(() => {
+                    if (terminalWin.classList.contains('open')) {
+                        setTimeout(() => {
+                            if (!terminalInstance) {
+                                initTerminal();
+                            }
+                            const input = document.getElementById('terminal-input');
+                            if (input) input.focus();
+                        }, 150);
+                    }
+                });
+                observer.observe(terminalWin, { attributes: true, attributeFilter: ['class'] });
+            }
         });
     </script>
 </body>

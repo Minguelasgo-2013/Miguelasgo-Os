@@ -333,6 +333,7 @@
             gap: 0.2rem;
             flex: 1;
             justify-content: center;
+            overflow-x: auto;
         }
 
         .taskbar-app {
@@ -349,6 +350,7 @@
             align-items: center;
             justify-content: center;
             position: relative;
+            flex-shrink: 0;
         }
 
         .taskbar-app:hover {
@@ -368,6 +370,14 @@
             height: 3px;
             background: #58a6ff;
             border-radius: 4px;
+        }
+
+        .taskbar-app.minimized {
+            opacity: 0.6;
+        }
+        .taskbar-app.minimized::after {
+            background: #8b949e;
+            width: 8px;
         }
 
         #taskbar-right {
@@ -416,9 +426,7 @@
             backdrop-filter: blur(28px) saturate(1.3);
             border-radius: 12px;
             border: 1px solid rgba(255, 255, 255, 0.06);
-            box-shadow:
-                0 24px 80px rgba(0, 0, 0, 0.7),
-                0 0 0 1px rgba(255, 255, 255, 0.04);
+            box-shadow: 0 24px 80px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.04);
             display: none;
             flex-direction: column;
             overflow: hidden;
@@ -427,6 +435,10 @@
 
         .window.open {
             display: flex;
+        }
+
+        .window.minimized {
+            display: none !important;
         }
 
         @keyframes windowOpen {
@@ -598,7 +610,7 @@
         ══════════════════════════════════════════ -->
 
         <!-- Ventana de Bienvenida -->
-        <div id="welcome-window" class="window open">
+        <div id="welcome-window" class="window open" data-window="welcome">
             <div class="window-header" data-drag="true">
                 <span class="window-title">
                     <span class="icon">👋</span>
@@ -625,7 +637,7 @@
         </div>
 
         <!-- Ventana: Bloc de notas -->
-        <div id="notepad-window" class="window" style="width:420px;height:320px;top:15%;left:10%;">
+        <div id="notepad-window" class="window" data-window="notepad" style="width:420px;height:320px;top:15%;left:10%;">
             <div class="window-header" data-drag="true">
                 <span class="window-title"><span class="icon">📝</span> Bloc de notas</span>
                 <div class="window-controls">
@@ -640,7 +652,7 @@
         </div>
 
         <!-- Ventana: Calculadora -->
-        <div id="calc-window" class="window" style="width:280px;height:340px;top:18%;right:10%;">
+        <div id="calc-window" class="window" data-window="calc" style="width:280px;height:340px;top:18%;right:10%;">
             <div class="window-header" data-drag="true">
                 <span class="window-title"><span class="icon">🧮</span> Calculadora</span>
                 <div class="window-controls">
@@ -674,7 +686,7 @@
         </div>
 
         <!-- Ventana: Configuración -->
-        <div id="settings-window" class="window" style="width:480px;height:360px;top:20%;left:25%;">
+        <div id="settings-window" class="window" data-window="settings" style="width:480px;height:360px;top:20%;left:25%;">
             <div class="window-header" data-drag="true">
                 <span class="window-title"><span class="icon">⚙️</span> Configuración</span>
                 <div class="window-controls">
@@ -714,7 +726,7 @@
         </div>
 
         <!-- Ventana: Papelera -->
-        <div id="trash-window" class="window" style="width:400px;height:260px;top:30%;left:35%;">
+        <div id="trash-window" class="window" data-window="trash" style="width:400px;height:260px;top:30%;left:35%;">
             <div class="window-header" data-drag="true">
                 <span class="window-title"><span class="icon">🗑️</span> Papelera</span>
                 <div class="window-controls">
@@ -739,11 +751,11 @@
             </button>
 
             <div id="taskbar-apps">
-                <button class="taskbar-app" onclick="openWindow('welcome-window')" title="Bienvenida">🏠</button>
-                <button class="taskbar-app" onclick="openWindow('notepad-window')" title="Bloc de notas">📝</button>
-                <button class="taskbar-app" onclick="openWindow('calc-window')" title="Calculadora">🧮</button>
-                <button class="taskbar-app" onclick="openWindow('settings-window')" title="Configuración">⚙️</button>
-                <button class="taskbar-app" onclick="openWindow('trash-window')" title="Papelera">🗑️</button>
+                <button class="taskbar-app active" onclick="toggleWindow('welcome-window')" data-window="welcome" title="Bienvenida">🏠</button>
+                <button class="taskbar-app" onclick="toggleWindow('notepad-window')" data-window="notepad" title="Bloc de notas">📝</button>
+                <button class="taskbar-app" onclick="toggleWindow('calc-window')" data-window="calc" title="Calculadora">🧮</button>
+                <button class="taskbar-app" onclick="toggleWindow('settings-window')" data-window="settings" title="Configuración">⚙️</button>
+                <button class="taskbar-app" onclick="toggleWindow('trash-window')" data-window="trash" title="Papelera">🗑️</button>
             </div>
 
             <div id="taskbar-right">
@@ -773,46 +785,89 @@
         // ──────────────── VENTANAS ────────────────
         function openWindow(id) {
             const win = document.getElementById(id);
-            if (win) {
-                win.classList.add('open');
-                // Traer al frente
-                win.style.zIndex = Date.now();
-            }
+            if (!win) return;
+            win.classList.remove('minimized');
+            win.classList.add('open');
+            win.style.zIndex = Date.now();
+            updateTaskbar(id);
         }
 
         function closeWindow(id) {
             const win = document.getElementById(id);
-            if (win) {
-                win.classList.remove('open');
-            }
+            if (!win) return;
+            win.classList.remove('open', 'minimized');
+            updateTaskbar(id);
         }
 
         function minimizeWindow(id) {
             const win = document.getElementById(id);
-            if (win) {
-                win.classList.remove('open');
-            }
+            if (!win) return;
+            if (win.id === 'welcome-window') return; // No minimizar bienvenida
+            win.classList.add('minimized');
+            win.classList.remove('open');
+            updateTaskbar(id);
         }
 
         function maximizeWindow(id) {
             const win = document.getElementById(id);
-            if (win) {
-                if (win.style.width === '100%' && win.style.height === '100%') {
-                    win.style.width = '';
-                    win.style.height = '';
-                    win.style.top = '';
-                    win.style.left = '';
-                    win.style.transform = '';
-                    win.style.borderRadius = '12px';
-                } else {
-                    win.style.width = '100%';
-                    win.style.height = '100%';
-                    win.style.top = '0';
-                    win.style.left = '0';
-                    win.style.transform = 'none';
-                    win.style.borderRadius = '0';
-                }
+            if (!win) return;
+            if (win.style.width === '100%' && win.style.height === '100%') {
+                win.style.width = '';
+                win.style.height = '';
+                win.style.top = '';
+                win.style.left = '';
+                win.style.transform = '';
+                win.style.borderRadius = '12px';
+            } else {
+                win.style.width = '100%';
+                win.style.height = '100%';
+                win.style.top = '0';
+                win.style.left = '0';
+                win.style.transform = 'none';
+                win.style.borderRadius = '0';
             }
+        }
+
+        // ──────────────── TOGGLE DESDE BARRA DE TAREAS ────────────────
+        function toggleWindow(id) {
+            const win = document.getElementById(id);
+            if (!win) return;
+            if (win.classList.contains('open')) {
+                // Si está abierta, minimizar (excepto bienvenida)
+                if (id !== 'welcome-window') {
+                    minimizeWindow(id);
+                } else {
+                    // Bienvenida: traer al frente
+                    win.style.zIndex = Date.now();
+                }
+            } else if (win.classList.contains('minimized')) {
+                // Si está minimizada, restaurar
+                win.classList.remove('minimized');
+                win.classList.add('open');
+                win.style.zIndex = Date.now();
+            } else {
+                // Si está cerrada, abrir
+                openWindow(id);
+            }
+            updateTaskbar(id);
+        }
+
+        // ──────────────── ACTUALIZAR BARRA DE TAREAS ────────────────
+        function updateTaskbar(id) {
+            const win = document.getElementById(id);
+            if (!win) return;
+            const appBtn = document.querySelector(`.taskbar-app[data-window="${id}"]`);
+            if (!appBtn) return;
+
+            // Quitar clases anteriores
+            appBtn.classList.remove('active', 'minimized');
+
+            if (win.classList.contains('open')) {
+                appBtn.classList.add('active');
+            } else if (win.classList.contains('minimized')) {
+                appBtn.classList.add('minimized');
+            }
+            // Si está cerrada, sin clase especial
         }
 
         // ──────────────── ARRASTRAR VENTANAS ────────────────
@@ -888,9 +943,16 @@
                 document.querySelectorAll('.window.open').forEach(win => {
                     if (win.id !== 'welcome-window') {
                         win.classList.remove('open');
+                        updateTaskbar(win.id);
                     }
                 });
             }
+        });
+
+        // ──────────────── INICIALIZAR BARRA DE TAREAS ────────────────
+        // Marcar bienvenida como activa al inicio
+        document.addEventListener('DOMContentLoaded', function() {
+            updateTaskbar('welcome-window');
         });
     </script>
 </body>

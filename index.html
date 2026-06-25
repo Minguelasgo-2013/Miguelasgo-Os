@@ -294,6 +294,171 @@
             box-shadow: inset 0 -4px 0 #4a4a4a;
         }
 
+        /* ──────────────── LOGOS EN MINIATURA PARA LA BARRA ──────────────── */
+        .icon-logo-sm {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0;
+            position: relative;
+            flex-shrink: 0;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+            transition: transform 0.2s ease;
+        }
+
+        .taskbar-app:hover .icon-logo-sm {
+            transform: scale(1.08);
+        }
+
+        /* Mini logos (heredan los mismos estilos pero escalados) */
+        .logo-nav-sm {
+            background: linear-gradient(135deg, #4285f4 0%, #34a853 40%, #fbbc04 70%, #ea4335 100%);
+        }
+        .logo-nav-sm::before {
+            content: '';
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            border: 2px solid white;
+            border-radius: 50%;
+            top: 6px;
+            left: 7px;
+        }
+        .logo-nav-sm::after {
+            content: '';
+            position: absolute;
+            width: 8px;
+            height: 2px;
+            background: white;
+            border-radius: 2px;
+            bottom: 7px;
+            right: 6px;
+            transform: rotate(45deg);
+        }
+
+        .logo-tube-sm {
+            background: linear-gradient(135deg, #ff0033 0%, #cc0000 100%);
+        }
+        .logo-tube-sm::before {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 0;
+            border-left: 14px solid white;
+            border-top: 8px solid transparent;
+            border-bottom: 8px solid transparent;
+            margin-left: 2px;
+        }
+
+        .logo-notes-sm {
+            background: linear-gradient(135deg, #f9a825 0%, #f57f17 100%);
+        }
+        .logo-notes-sm::before {
+            content: '';
+            position: absolute;
+            width: 16px;
+            height: 20px;
+            background: white;
+            border-radius: 2px 2px 0 0;
+            top: 5px;
+            left: 8px;
+        }
+        .logo-notes-sm::after {
+            content: '✎';
+            position: absolute;
+            font-size: 12px;
+            color: #f57f17;
+            top: 7px;
+            left: 10px;
+            font-weight: bold;
+        }
+
+        .logo-calc-sm {
+            background: linear-gradient(135deg, #2d3436 0%, #1a1a2e 100%);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+        .logo-calc-sm::before {
+            content: '789÷456×123−0.=+';
+            position: absolute;
+            font-size: 4px;
+            font-weight: 700;
+            color: rgba(255, 255, 255, 0.15);
+            letter-spacing: 0.3px;
+            line-height: 1.2;
+            text-align: center;
+            top: 6px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-family: 'Courier New', monospace;
+        }
+        .logo-calc-sm::after {
+            content: '=';
+            position: absolute;
+            font-size: 14px;
+            font-weight: 300;
+            color: #58a6ff;
+            bottom: 3px;
+            right: 7px;
+            opacity: 0.4;
+        }
+
+        .logo-settings-sm {
+            background: linear-gradient(135deg, #4a4a4a 0%, #2d2d2d 100%);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .logo-settings-sm::before {
+            content: '';
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            border: 2px solid #a0a0a0;
+            border-radius: 50%;
+            top: 8px;
+            left: 8px;
+            box-shadow: 0 0 0 2px #2d2d2d;
+        }
+        .logo-settings-sm::after {
+            content: '';
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: #a0a0a0;
+            border-radius: 50%;
+            top: 12px;
+            left: 12px;
+            box-shadow: 0 0 0 1px #2d2d2d;
+        }
+
+        .logo-trash-sm {
+            background: linear-gradient(135deg, #5a5a5a 0%, #3d3d3d 100%);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .logo-trash-sm::before {
+            content: '';
+            position: absolute;
+            width: 16px;
+            height: 2px;
+            background: #7a7a7a;
+            border-radius: 2px 2px 0 0;
+            top: 8px;
+            left: 8px;
+            box-shadow: 0 2px 0 #5a5a5a;
+        }
+        .logo-trash-sm::after {
+            content: '';
+            position: absolute;
+            width: 12px;
+            height: 14px;
+            background: #6a6a6a;
+            border-radius: 0 0 2px 2px;
+            top: 10px;
+            left: 10px;
+            box-shadow: inset 0 -2px 0 #4a4a4a;
+        }
+
         /* ──────────────── BARRA DE TAREAS ──────────────── */
         #taskbar {
             position: relative;
@@ -341,8 +506,6 @@
             height: 40px;
             border: none;
             background: transparent;
-            color: #c9d1d9;
-            font-size: 1.1rem;
             border-radius: 6px;
             cursor: pointer;
             transition: background 0.15s, color 0.15s;
@@ -351,21 +514,17 @@
             justify-content: center;
             position: relative;
             flex-shrink: 0;
+            padding: 4px;
         }
 
         .taskbar-app:hover {
             background: rgba(255, 255, 255, 0.06);
-            color: #ffffff;
-        }
-
-        .taskbar-app.active {
-            color: #ffffff;
         }
 
         .taskbar-app.active::after {
             content: '';
             position: absolute;
-            bottom: 4px;
+            bottom: 2px;
             width: 16px;
             height: 3px;
             background: #58a6ff;
@@ -373,11 +532,16 @@
         }
 
         .taskbar-app.minimized {
-            opacity: 0.6;
+            opacity: 0.5;
         }
         .taskbar-app.minimized::after {
             background: #8b949e;
             width: 8px;
+            content: '';
+            position: absolute;
+            bottom: 2px;
+            height: 2px;
+            border-radius: 4px;
         }
 
         #taskbar-right {
@@ -718,7 +882,7 @@
                         <span style="color:#8b949e;font-size:0.8rem;">Miguelasgo OS v1.0</span>
                     </div>
                     <div style="margin-top:0.8rem;color:#8b949e;font-size:0.8rem;border-top:1px solid rgba(255,255,255,0.04);padding-top:0.8rem;">
-                        <p>👤 Usuario: <strong style="color:#c9d1d9;">Miguel</strong></p>
+                        <p>👤 Usuario: <strong style="color:#c9d1d9;">Usuario</strong></p>
                         <p>🔒 Seguridad: <span style="color:#3fb950;">Protegido</span></p>
                     </div>
                 </div>
@@ -741,7 +905,7 @@
         </div>
 
         <!-- ══════════════════════════════════════════
-        BARRA DE TAREAS
+        BARRA DE TAREAS CON LOGOS CSS
         ══════════════════════════════════════════ -->
         <div id="taskbar">
             <button id="start-btn" onclick="toggleStartMenu()" title="Inicio">
@@ -751,11 +915,30 @@
             </button>
 
             <div id="taskbar-apps">
-                <button class="taskbar-app active" onclick="toggleWindow('welcome-window')" data-window="welcome" title="Bienvenida">🏠</button>
-                <button class="taskbar-app" onclick="toggleWindow('notepad-window')" data-window="notepad" title="Bloc de notas">📝</button>
-                <button class="taskbar-app" onclick="toggleWindow('calc-window')" data-window="calc" title="Calculadora">🧮</button>
-                <button class="taskbar-app" onclick="toggleWindow('settings-window')" data-window="settings" title="Configuración">⚙️</button>
-                <button class="taskbar-app" onclick="toggleWindow('trash-window')" data-window="trash" title="Papelera">🗑️</button>
+                <!-- Bienvenida -->
+                <button class="taskbar-app active" onclick="toggleWindow('welcome-window')" data-window="welcome" title="Bienvenida">
+                    <div class="icon-logo-sm logo-nav-sm"></div>
+                </button>
+
+                <!-- Bloc de notas -->
+                <button class="taskbar-app" onclick="toggleWindow('notepad-window')" data-window="notepad" title="Bloc de notas">
+                    <div class="icon-logo-sm logo-notes-sm"></div>
+                </button>
+
+                <!-- Calculadora -->
+                <button class="taskbar-app" onclick="toggleWindow('calc-window')" data-window="calc" title="Calculadora">
+                    <div class="icon-logo-sm logo-calc-sm"></div>
+                </button>
+
+                <!-- Configuración -->
+                <button class="taskbar-app" onclick="toggleWindow('settings-window')" data-window="settings" title="Configuración">
+                    <div class="icon-logo-sm logo-settings-sm"></div>
+                </button>
+
+                <!-- Papelera -->
+                <button class="taskbar-app" onclick="toggleWindow('trash-window')" data-window="trash" title="Papelera">
+                    <div class="icon-logo-sm logo-trash-sm"></div>
+                </button>
             </div>
 
             <div id="taskbar-right">
@@ -802,7 +985,7 @@
         function minimizeWindow(id) {
             const win = document.getElementById(id);
             if (!win) return;
-            if (win.id === 'welcome-window') return; // No minimizar bienvenida
+            if (win.id === 'welcome-window') return;
             win.classList.add('minimized');
             win.classList.remove('open');
             updateTaskbar(id);
@@ -828,38 +1011,33 @@
             }
         }
 
-        // ──────────────── TOGGLE DESDE BARRA DE TAREAS ────────────────
+        // ──────────────── TOGGLE DESDE BARRA ────────────────
         function toggleWindow(id) {
             const win = document.getElementById(id);
             if (!win) return;
             if (win.classList.contains('open')) {
-                // Si está abierta, minimizar (excepto bienvenida)
                 if (id !== 'welcome-window') {
                     minimizeWindow(id);
                 } else {
-                    // Bienvenida: traer al frente
                     win.style.zIndex = Date.now();
                 }
             } else if (win.classList.contains('minimized')) {
-                // Si está minimizada, restaurar
                 win.classList.remove('minimized');
                 win.classList.add('open');
                 win.style.zIndex = Date.now();
             } else {
-                // Si está cerrada, abrir
                 openWindow(id);
             }
             updateTaskbar(id);
         }
 
-        // ──────────────── ACTUALIZAR BARRA DE TAREAS ────────────────
+        // ──────────────── ACTUALIZAR BARRA ────────────────
         function updateTaskbar(id) {
             const win = document.getElementById(id);
             if (!win) return;
             const appBtn = document.querySelector(`.taskbar-app[data-window="${id}"]`);
             if (!appBtn) return;
 
-            // Quitar clases anteriores
             appBtn.classList.remove('active', 'minimized');
 
             if (win.classList.contains('open')) {
@@ -867,7 +1045,6 @@
             } else if (win.classList.contains('minimized')) {
                 appBtn.classList.add('minimized');
             }
-            // Si está cerrada, sin clase especial
         }
 
         // ──────────────── ARRASTRAR VENTANAS ────────────────
@@ -877,7 +1054,6 @@
             const windowEl = header.closest('.window');
             if (!windowEl || !windowEl.classList.contains('open')) return;
 
-            // Traer al frente
             windowEl.style.zIndex = Date.now();
 
             const rect = windowEl.getBoundingClientRect();
@@ -937,7 +1113,7 @@
             alert('🚀 Menú Inicio (en desarrollo)');
         }
 
-        // ──────────────── CERRAR VENTANAS CON ESC ────────────────
+        // ──────────────── CERRAR CON ESC ────────────────
         document.addEventListener('keydown', function(e) {
             if (e.key === 'Escape') {
                 document.querySelectorAll('.window.open').forEach(win => {
@@ -949,8 +1125,7 @@
             }
         });
 
-        // ──────────────── INICIALIZAR BARRA DE TAREAS ────────────────
-        // Marcar bienvenida como activa al inicio
+        // ──────────────── INICIALIZAR ────────────────
         document.addEventListener('DOMContentLoaded', function() {
             updateTaskbar('welcome-window');
         });
